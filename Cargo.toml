@@ -196,3 +196,13 @@ consts = "consts"
 
 [workspace.metadata.cargo-machete]
 ignored = ["log", "anyhow", "serde"]
+
+# gpui-pre 0.3.16 with the custom-paint patch (Window::paint_custom and its
+# wgpu, D3D11 and Metal painters, on wgpu 31.0.1), from the gpui-pre-0.3.16
+# branch of jlowry-contrib/zed. [patch] only applies in the root workspace: an
+# application that uses gpui-kit with it carries the same section.
+[patch.crates-io]
+gpui-pre = { git = "ssh://git@github.com/jlowry-contrib/zed.git", branch = "gpui-pre-0.3.16" }
+gpui-pre-apple = { git = "ssh://git@github.com/jlowry-contrib/zed.git", branch = "gpui-pre-0.3.16" }
+gpui-pre-d3d11 = { git = "ssh://git@github.com/jlowry-contrib/zed.git", branch = "gpui-pre-0.3.16" }
+gpui-pre-wgpu = { git = "ssh://git@github.com/jlowry-contrib/zed.git", branch = "gpui-pre-0.3.16" }
