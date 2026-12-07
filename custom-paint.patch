@@ -1,25 +1,7 @@
 diff --git a/Cargo.lock b/Cargo.lock
-index 04c82459..f7b0177d 100644
+index 04c82459..b9b31596 100644
 --- a/Cargo.lock
 +++ b/Cargo.lock
-@@ -394,7 +394,7 @@ version = "1.1.5"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
- dependencies = [
-- "windows-sys 0.61.2",
-+ "windows-sys 0.60.2",
- ]
- 
- [[package]]
-@@ -405,7 +405,7 @@ checksum = "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
- dependencies = [
-  "anstyle",
-  "once_cell_polyfill",
-- "windows-sys 0.61.2",
-+ "windows-sys 0.60.2",
- ]
- 
- [[package]]
 @@ -794,7 +794,7 @@ dependencies = [
   "log",
   "num-rational",
@@ -38,42 +20,6 @@ index 04c82459..f7b0177d 100644
   "proc-macro2",
   "quote",
   "regex",
-@@ -1274,7 +1274,7 @@ dependencies = [
-  "maybe-owned",
-  "rustix",
-  "rustix-linux-procfs",
-- "windows-sys 0.61.2",
-+ "windows-sys 0.60.2",
-  "winx",
- ]
- 
-@@ -2537,7 +2537,7 @@ dependencies = [
-  "libc",
-  "option-ext",
-  "redox_users 0.5.2",
-- "windows-sys 0.61.2",
-+ "windows-sys 0.60.2",
- ]
- 
- [[package]]
-@@ -2868,7 +2868,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
- dependencies = [
-  "libc",
-- "windows-sys 0.61.2",
-+ "windows-sys 0.52.0",
- ]
- 
- [[package]]
-@@ -3321,7 +3321,7 @@ checksum = "94e7099f6313ecacbe1256e8ff9d617b75d1bcb16a6fddef94866d225a01a14a"
- dependencies = [
-  "io-lifetimes 2.0.4",
-  "rustix",
-- "windows-sys 0.59.0",
-+ "windows-sys 0.52.0",
- ]
- 
- [[package]]
 @@ -3778,6 +3778,18 @@ dependencies = [
   "web-sys",
  ]
@@ -108,7 +54,7 @@ index 04c82459..f7b0177d 100644
  version = "0.3.16"
 -source = "registry+https://github.com/rust-lang/crates.io-index"
 -checksum = "1187be100b89c72fde97a3cff45523ea097e8bce74e798d9395f96fdda0ff01c"
-+source = "git+ssh://git@github.com/jlowry-contrib/zed.git?branch=gpui-pre-0.3.16#edbd9805c112772fc024c7350c1eaaf90b95cdbf"
++source = "git+ssh://git@github.com/jlowry-contrib/zed.git?branch=gpui-pre-0.3.16#74453cb64543b4634ac33cd0a943e2015214117d"
  dependencies = [
   "accesskit 0.25.2",
   "anyhow",
@@ -118,7 +64,7 @@ index 04c82459..f7b0177d 100644
  version = "0.3.16"
 -source = "registry+https://github.com/rust-lang/crates.io-index"
 -checksum = "6e1d3d68f8d9ce1558d054012c8585c586a210e27d8b2049fccdcc821cf9db5a"
-+source = "git+ssh://git@github.com/jlowry-contrib/zed.git?branch=gpui-pre-0.3.16#edbd9805c112772fc024c7350c1eaaf90b95cdbf"
++source = "git+ssh://git@github.com/jlowry-contrib/zed.git?branch=gpui-pre-0.3.16#74453cb64543b4634ac33cd0a943e2015214117d"
  dependencies = [
   "anyhow",
   "async-task",
@@ -128,7 +74,7 @@ index 04c82459..f7b0177d 100644
  version = "0.3.16"
 -source = "registry+https://github.com/rust-lang/crates.io-index"
 -checksum = "12b6dcd2d72f51b62968b5824ffd44bc14ad6de8ee5c4dcf24e35f2d8c72942c"
-+source = "git+ssh://git@github.com/jlowry-contrib/zed.git?branch=gpui-pre-0.3.16#edbd9805c112772fc024c7350c1eaaf90b95cdbf"
++source = "git+ssh://git@github.com/jlowry-contrib/zed.git?branch=gpui-pre-0.3.16#74453cb64543b4634ac33cd0a943e2015214117d"
  dependencies = [
   "anyhow",
   "etagere",
@@ -138,7 +84,7 @@ index 04c82459..f7b0177d 100644
  version = "0.3.16"
 -source = "registry+https://github.com/rust-lang/crates.io-index"
 -checksum = "2a6e83b112d4349778d3e4ca71f9b6fa1f3b0751dc73e5502f0aae604377070a"
-+source = "git+ssh://git@github.com/jlowry-contrib/zed.git?branch=gpui-pre-0.3.16#edbd9805c112772fc024c7350c1eaaf90b95cdbf"
++source = "git+ssh://git@github.com/jlowry-contrib/zed.git?branch=gpui-pre-0.3.16#74453cb64543b4634ac33cd0a943e2015214117d"
  dependencies = [
   "anyhow",
   "bytemuck",
@@ -250,60 +196,6 @@ index 04c82459..f7b0177d 100644
  [[package]]
  name = "pathfinder_geometry"
  version = "0.5.1"
-@@ -8539,7 +8607,7 @@ dependencies = [
-  "once_cell",
-  "socket2",
-  "tracing",
-- "windows-sys 0.61.2",
-+ "windows-sys 0.52.0",
- ]
- 
- [[package]]
-@@ -9136,7 +9204,7 @@ dependencies = [
-  "errno",
-  "libc",
-  "linux-raw-sys",
-- "windows-sys 0.61.2",
-+ "windows-sys 0.52.0",
- ]
- 
- [[package]]
-@@ -9214,7 +9282,7 @@ dependencies = [
-  "security-framework",
-  "security-framework-sys",
-  "webpki-root-certs",
-- "windows-sys 0.61.2",
-+ "windows-sys 0.52.0",
- ]
- 
- [[package]]
-@@ -9845,7 +9913,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "c3d1e2c7f27f8d4cb10542a02c49005dbd6e93095799d6f3be745fae9f8fedd4"
- dependencies = [
-  "libc",
-- "windows-sys 0.61.2",
-+ "windows-sys 0.60.2",
- ]
- 
- [[package]]
-@@ -10319,7 +10387,7 @@ dependencies = [
-  "getrandom 0.4.3",
-  "once_cell",
-  "rustix",
-- "windows-sys 0.61.2",
-+ "windows-sys 0.52.0",
- ]
- 
- [[package]]
-@@ -11300,7 +11368,7 @@ checksum = "f2f6fb2847f6742cd76af783a2a2c49e9375d0a111c7bef6f71cd9e738c72d6e"
- dependencies = [
-  "memoffset",
-  "tempfile",
-- "windows-sys 0.61.2",
-+ "windows-sys 0.60.2",
- ]
- 
- [[package]]
 @@ -11936,7 +12004,7 @@ dependencies = [
   "hashbrown 0.17.1",
   "js-sys",
@@ -650,24 +542,6 @@ index 04c82459..f7b0177d 100644
   "raw-window-handle",
   "static_assertions",
   "web-sys",
-@@ -12135,7 +12409,7 @@ version = "0.1.11"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
- dependencies = [
-- "windows-sys 0.61.2",
-+ "windows-sys 0.52.0",
- ]
- 
- [[package]]
-@@ -12838,7 +13112,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "3f3fd376f71958b862e7afb20cfe5a22830e1963462f3a17f49d82a6c1d1f42d"
- dependencies = [
-  "bitflags 2.13.1",
-- "windows-sys 0.59.0",
-+ "windows-sys 0.52.0",
- ]
- 
- [[package]]
 diff --git a/Cargo.toml b/Cargo.toml
 index af5d2e34..a77b672a 100644
 --- a/Cargo.toml
