@@ -63,7 +63,7 @@ Linux builds include Wayland and X11 by default. To build for Wayland only while
 With default features off, name GPUI's Linux renderer too: `wgpu`, the default, or `vulkan`, which draws with Vulkan 1.3 on Wayland only and builds no wgpu crate. Exactly one must be on, and `vulkan` cannot be combined with `x11`; any other combination fails to compile.
 
 ```toml
-gpui-kit = { version = "{{gpui_kit_version}}", default-features = false, features = ["component", "assets", "wgpu"] }
+gpui-kit = { version = "{{gpui_kit_version}}", default-features = false, features = ["gpui-pre", "component", "assets", "wgpu"] }
 ```
 
 ### Optional GPUI Fast backend

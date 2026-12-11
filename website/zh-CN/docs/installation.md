@@ -63,7 +63,7 @@ Linux 构建默认支持 Wayland 和 X11。要仅使用 Wayland 并保留带样�
 禁用默认特性时，还需要指定 GPUI 在 Linux 上的渲染器：默认的 `wgpu`，或 `vulkan`。`vulkan` 使用 Vulkan 1.3 渲染，只支持 Wayland，不会编译任何 wgpu crate。两者必须恰好启用一个，且 `vulkan` 不能与 `x11` 同时启用；其他组合都会编译失败。
 
 ```toml
-gpui-kit = { version = "{{gpui_kit_version}}", default-features = false, features = ["component", "assets", "wgpu"] }
+gpui-kit = { version = "{{gpui_kit_version}}", default-features = false, features = ["gpui-pre", "component", "assets", "wgpu"] }
 ```
 
 ### 可选的 GPUI Fast 后端
