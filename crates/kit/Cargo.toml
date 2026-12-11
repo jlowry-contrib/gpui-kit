@@ -16,12 +16,17 @@ edition.workspace = true
 workspace = true
 
 [features]
-default = ["gpui-pre", "component", "assets", "x11", "web-threads"]
+default = ["gpui-pre", "component", "assets", "x11", "wgpu", "web-threads"]
 # The default engine, Zed's GPUI through the `gpui-pre` crates. Turn default
 # features off and enable `gpui-fast` instead to build without it.
 gpui-pre = ["dep:gpui", "dep:gpui_platform", "dep:gpui_web", "gpui-base/gpui-pre", "gpui-component?/gpui-pre", "gpui-kit-assets?/gpui-pre"]
 # Linux and FreeBSD keep Wayland enabled when X11 is omitted.
-x11 = ["gpui_platform?/x11", "gpui-fast-platform?/x11"]
+x11 = ["gpui?/x11", "gpui_platform?/x11", "gpui-fast-platform?/x11"]
+# GPUI's renderer on Linux: exactly one of `wgpu` and `vulkan` with GPUI Pre.
+# wgpu draws on Wayland and X11.
+wgpu = ["gpui_platform?/wgpu"]
+# Vulkan 1.3, on Wayland only: leave `x11` and `wgpu` off. Builds no wgpu or naga crate.
+vulkan = ["gpui_platform?/vulkan"]
 # Run the browser platform on Web Workers. It needs a nightly toolchain with
 # `build-std` and atomics; leave it out to build for wasm32 on stable Rust.
 web-threads = ["gpui_platform?/multithreaded", "gpui_web?/multithreaded", "gpui-fast-platform?/multithreaded", "gpui-fast-web?/multithreaded"]

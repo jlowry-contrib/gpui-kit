@@ -60,8 +60,10 @@ gpui-kit = "{{gpui_kit_version}}"
 
 Linux 构建默认支持 Wayland 和 X11。要仅使用 Wayland 并保留带样式的组件和图标，请使用以下依赖配置。这样构建的应用可以在没有 `libxkbcommon-x11` 的系统上启动。如果已禁用默认特性且需要 X11，请在特性列表中加入 `"x11"`。Cargo 会合并依赖启用的特性，因此其他 crate 仍可能为同一次构建启用 X11。
 
+禁用默认特性时，还需要指定 GPUI 在 Linux 上的渲染器：默认的 `wgpu`，或 `vulkan`。`vulkan` 使用 Vulkan 1.3 渲染，只支持 Wayland，不会编译任何 wgpu crate。两者必须恰好启用一个，且 `vulkan` 不能与 `x11` 同时启用；其他组合都会编译失败。
+
 ```toml
-gpui-kit = { version = "{{gpui_kit_version}}", default-features = false, features = ["component", "assets"] }
+gpui-kit = { version = "{{gpui_kit_version}}", default-features = false, features = ["component", "assets", "wgpu"] }
 ```
 
 ### 可选的 GPUI Fast 后端

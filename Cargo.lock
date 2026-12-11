@@ -3735,7 +3735,7 @@ dependencies = [
 [[package]]
 name = "gpui"
 version = "0.3.0"
-source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=custom-paint#f5a3466b90fe850b3191ac5bbc08d8d1bbb9c278"
+source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=renderers#08c9670c57ca9b35808ddc160ce17aced33b7819"
 dependencies = [
  "accesskit 0.24.1",
  "anyhow",
@@ -4468,7 +4468,7 @@ dependencies = [
 [[package]]
 name = "gpui-macros"
 version = "0.3.0"
-source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=custom-paint#f5a3466b90fe850b3191ac5bbc08d8d1bbb9c278"
+source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=renderers#08c9670c57ca9b35808ddc160ce17aced33b7819"
 dependencies = [
  "heck 0.5.0",
  "proc-macro2",
@@ -4776,7 +4776,7 @@ dependencies = [
 [[package]]
 name = "gpui_bench_metrics"
 version = "0.3.0"
-source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=custom-paint#f5a3466b90fe850b3191ac5bbc08d8d1bbb9c278"
+source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=renderers#08c9670c57ca9b35808ddc160ce17aced33b7819"
 dependencies = [
  "anyhow",
  "criterion",
@@ -4785,9 +4785,30 @@ dependencies = [
 ]
 
 [[package]]
+name = "gpui_cosmic_text"
+version = "0.3.0"
+source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=renderers#08c9670c57ca9b35808ddc160ce17aced33b7819"
+dependencies = [
+ "anyhow",
+ "cosmic-text",
+ "gpui",
+ "gpui_util",
+ "itertools 0.14.0",
+ "log",
+ "parking_lot",
+ "profiling",
+ "smallvec",
+ "swash",
+ "ttf-parser",
+ "unicode-bidi",
+ "unicode-segmentation",
+ "zed-font-kit 0.3.0",
+]
+
+[[package]]
 name = "gpui_derive_refineable"
 version = "0.3.0"
-source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=custom-paint#f5a3466b90fe850b3191ac5bbc08d8d1bbb9c278"
+source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=renderers#08c9670c57ca9b35808ddc160ce17aced33b7819"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -4797,7 +4818,7 @@ dependencies = [
 [[package]]
 name = "gpui_http_client"
 version = "0.3.0"
-source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=custom-paint#f5a3466b90fe850b3191ac5bbc08d8d1bbb9c278"
+source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=renderers#08c9670c57ca9b35808ddc160ce17aced33b7819"
 dependencies = [
  "anyhow",
  "bytes",
@@ -4815,23 +4836,25 @@ dependencies = [
 [[package]]
 name = "gpui_platform"
 version = "0.3.0"
-source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=custom-paint#f5a3466b90fe850b3191ac5bbc08d8d1bbb9c278"
+source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=renderers#08c9670c57ca9b35808ddc160ce17aced33b7819"
 dependencies = [
  "anyhow",
  "console_error_panic_hook",
  "gpui",
+ "gpui_cosmic_text",
  "gpui_platform_ios",
  "gpui_platform_linux",
  "gpui_platform_macos",
  "gpui_platform_web",
  "gpui_platform_windows",
+ "gpui_renderer_vulkan",
  "gpui_renderer_wgpu",
 ]
 
 [[package]]
 name = "gpui_platform_apple"
 version = "0.3.0"
-source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=custom-paint#f5a3466b90fe850b3191ac5bbc08d8d1bbb9c278"
+source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=renderers#08c9670c57ca9b35808ddc160ce17aced33b7819"
 dependencies = [
  "anyhow",
  "async-task",
@@ -4870,7 +4893,7 @@ dependencies = [
 [[package]]
 name = "gpui_platform_ios"
 version = "0.3.0"
-source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=custom-paint#f5a3466b90fe850b3191ac5bbc08d8d1bbb9c278"
+source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=renderers#08c9670c57ca9b35808ddc160ce17aced33b7819"
 dependencies = [
  "anyhow",
  "block2 0.6.2",
@@ -4891,7 +4914,7 @@ dependencies = [
 [[package]]
 name = "gpui_platform_linux"
 version = "0.3.0"
-source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=custom-paint#f5a3466b90fe850b3191ac5bbc08d8d1bbb9c278"
+source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=renderers#08c9670c57ca9b35808ddc160ce17aced33b7819"
 dependencies = [
  "accesskit 0.24.1",
  "accesskit_unix",
@@ -4904,7 +4927,9 @@ dependencies = [
  "filedescriptor",
  "futures",
  "gpui",
+ "gpui_cosmic_text",
  "gpui_http_client",
+ "gpui_renderer_vulkan",
  "gpui_renderer_wgpu",
  "gpui_util",
  "libc",
@@ -4934,7 +4959,7 @@ dependencies = [
 [[package]]
 name = "gpui_platform_macos"
 version = "0.3.0"
-source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=custom-paint#f5a3466b90fe850b3191ac5bbc08d8d1bbb9c278"
+source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=renderers#08c9670c57ca9b35808ddc160ce17aced33b7819"
 dependencies = [
  "accesskit 0.24.1",
  "accesskit_macos",
@@ -4973,13 +4998,14 @@ dependencies = [
 [[package]]
 name = "gpui_platform_web"
 version = "0.3.0"
-source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=custom-paint#f5a3466b90fe850b3191ac5bbc08d8d1bbb9c278"
+source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=renderers#08c9670c57ca9b35808ddc160ce17aced33b7819"
 dependencies = [
  "anyhow",
  "async-channel",
  "console_error_panic_hook",
  "futures",
  "gpui",
+ "gpui_cosmic_text",
  "gpui_http_client",
  "gpui_renderer_wgpu",
  "gpui_scheduler",
@@ -5003,7 +5029,7 @@ dependencies = [
 [[package]]
 name = "gpui_platform_windows"
 version = "0.3.0"
-source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=custom-paint#f5a3466b90fe850b3191ac5bbc08d8d1bbb9c278"
+source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=renderers#08c9670c57ca9b35808ddc160ce17aced33b7819"
 dependencies = [
  "accesskit 0.24.1",
  "accesskit_windows",
@@ -5031,7 +5057,7 @@ dependencies = [
 [[package]]
 name = "gpui_refineable"
 version = "0.3.0"
-source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=custom-paint#f5a3466b90fe850b3191ac5bbc08d8d1bbb9c278"
+source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=renderers#08c9670c57ca9b35808ddc160ce17aced33b7819"
 dependencies = [
  "gpui_derive_refineable",
 ]
@@ -5039,7 +5065,7 @@ dependencies = [
 [[package]]
 name = "gpui_renderer_d3d11"
 version = "0.3.0"
-source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=custom-paint#f5a3466b90fe850b3191ac5bbc08d8d1bbb9c278"
+source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=renderers#08c9670c57ca9b35808ddc160ce17aced33b7819"
 dependencies = [
  "anyhow",
  "etagere",
@@ -5054,37 +5080,49 @@ dependencies = [
 ]
 
 [[package]]
-name = "gpui_renderer_wgpu"
+name = "gpui_renderer_vulkan"
 version = "0.3.0"
-source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=custom-paint#f5a3466b90fe850b3191ac5bbc08d8d1bbb9c278"
+source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=renderers#08c9670c57ca9b35808ddc160ce17aced33b7819"
 dependencies = [
  "anyhow",
+ "ash",
  "bytemuck",
- "cosmic-text",
  "etagere",
+ "gpu-allocator",
  "gpui",
  "gpui_util",
  "image",
- "itertools 0.14.0",
+ "log",
+ "naga 31.0.1",
+ "parking_lot",
+ "raw-window-handle",
+]
+
+[[package]]
+name = "gpui_renderer_wgpu"
+version = "0.3.0"
+source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=renderers#08c9670c57ca9b35808ddc160ce17aced33b7819"
+dependencies = [
+ "anyhow",
+ "bytemuck",
+ "etagere",
+ "gpui",
+ "gpui_cosmic_text",
+ "gpui_util",
+ "image",
  "js-sys",
  "log",
  "parking_lot",
- "profiling",
  "raw-window-handle",
  "smallvec",
- "swash",
- "ttf-parser",
- "unicode-bidi",
- "unicode-segmentation",
  "web-sys",
  "wgpu 31.0.1",
- "zed-font-kit 0.3.0",
 ]
 
 [[package]]
 name = "gpui_scheduler"
 version = "0.3.0"
-source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=custom-paint#f5a3466b90fe850b3191ac5bbc08d8d1bbb9c278"
+source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=renderers#08c9670c57ca9b35808ddc160ce17aced33b7819"
 dependencies = [
  "async-task",
  "backtrace",
@@ -5099,7 +5137,7 @@ dependencies = [
 [[package]]
 name = "gpui_shared_string"
 version = "0.3.0"
-source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=custom-paint#f5a3466b90fe850b3191ac5bbc08d8d1bbb9c278"
+source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=renderers#08c9670c57ca9b35808ddc160ce17aced33b7819"
 dependencies = [
  "schemars",
  "serde",
@@ -5109,7 +5147,7 @@ dependencies = [
 [[package]]
 name = "gpui_sum_tree"
 version = "0.3.0"
-source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=custom-paint#f5a3466b90fe850b3191ac5bbc08d8d1bbb9c278"
+source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=renderers#08c9670c57ca9b35808ddc160ce17aced33b7819"
 dependencies = [
  "heapless",
  "rayon",
@@ -5118,7 +5156,7 @@ dependencies = [
 [[package]]
 name = "gpui_util"
 version = "0.3.0"
-source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=custom-paint#f5a3466b90fe850b3191ac5bbc08d8d1bbb9c278"
+source = "git+ssh://git@github.com/jlowry-contrib/gpui.git?branch=renderers#08c9670c57ca9b35808ddc160ce17aced33b7819"
 dependencies = [
  "anyhow",
  "log",

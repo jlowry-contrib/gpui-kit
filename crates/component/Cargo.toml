@@ -296,7 +296,7 @@ gpui_apple = { workspace = true, features = ["font-kit", "runtime_shaders"] }
 # builds (its default features add x11 to the workspace's wayland): the jobs
 # that compile this dev-dependency without gpui-base's own would otherwise
 # build a wayland-only platform no CI job has built before.
-gpui_platform = { workspace = true, features = ["x11"] }
+gpui_platform = { workspace = true, features = ["x11", "wgpu"] }
 
 [lints]
 workspace = true

@@ -58,8 +58,13 @@ gpui-fps = { path = "crates/fps", version = "0.13.0", default-features = false }
 gpui-webview = { path = "crates/webview", version = "0.13.0", default-features = false }
 
 # Pin the official family together so Kit and direct GPUI users share one
-# runtime.
-gpui = { version = "=0.3.0" }
+# runtime. GPUI's default features would add `x11` on Linux; the Kit's `x11`
+# feature turns it on instead, so a Wayland-only build can leave X11 out.
+# `windows-manifest` comes from `gpui_platform` on Windows.
+gpui = { version = "=0.3.0", default-features = false, features = ["font-kit", "wayland"] }
+# No renderer is named here: on Linux the Kit's `wgpu` or `vulkan` feature
+# chooses it, and a crate that enables `wayland` or `x11` without the Kit names
+# one itself.
 gpui_platform = { package = "gpui_platform", version = "=0.3.0", default-features = false, features = ["font-kit", "wayland", "runtime_shaders"] }
 gpui_apple = { package = "gpui_platform_apple", version = "=0.3.0" }
 gpui_web = { package = "gpui_platform_web", version = "=0.3.0", default-features = false }
@@ -204,28 +209,30 @@ consts = "consts"
 ignored = ["log", "anyhow", "serde"]
 
 # gpui 0.3.0 with the custom-paint patch (Window::paint_custom and its wgpu,
-# Direct3D 11 and Metal painters), from the custom-paint branch of
-# jlowry-contrib/gpui. The patch changes gpui, gpui_platform_apple and the two
-# renderers; every crate of that workspace is taken from the branch so that
-# Cargo finds one copy of each. [patch] only applies in the root workspace: an
+# Direct3D 11 and Metal painters) and the Vulkan renderer for Linux on Wayland
+# (`gpui_platform`'s `wgpu` and `vulkan` features), from the renderers branch of
+# jlowry-contrib/gpui, which merges both. Every crate of that workspace is taken
+# from the branch so that Cargo finds one copy of each. [patch] only applies in the root workspace: an
 # application that uses gpui-kit with it carries the same section.
 [patch.crates-io]
-gpui = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
-gpui-macros = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
-gpui_bench_metrics = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
-gpui_derive_refineable = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
-gpui_http_client = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
-gpui_platform = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
-gpui_platform_apple = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
-gpui_platform_ios = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
-gpui_platform_linux = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
-gpui_platform_macos = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
-gpui_platform_web = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
-gpui_platform_windows = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
-gpui_refineable = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
-gpui_renderer_d3d11 = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
-gpui_renderer_wgpu = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
-gpui_scheduler = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
-gpui_shared_string = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
-gpui_sum_tree = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
-gpui_util = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
+gpui = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "renderers" }
+gpui-macros = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "renderers" }
+gpui_bench_metrics = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "renderers" }
+gpui_cosmic_text = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "renderers" }
+gpui_derive_refineable = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "renderers" }
+gpui_http_client = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "renderers" }
+gpui_platform = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "renderers" }
+gpui_platform_apple = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "renderers" }
+gpui_platform_ios = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "renderers" }
+gpui_platform_linux = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "renderers" }
+gpui_platform_macos = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "renderers" }
+gpui_platform_web = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "renderers" }
+gpui_platform_windows = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "renderers" }
+gpui_refineable = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "renderers" }
+gpui_renderer_d3d11 = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "renderers" }
+gpui_renderer_vulkan = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "renderers" }
+gpui_renderer_wgpu = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "renderers" }
+gpui_scheduler = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "renderers" }
+gpui_shared_string = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "renderers" }
+gpui_sum_tree = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "renderers" }
+gpui_util = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "renderers" }

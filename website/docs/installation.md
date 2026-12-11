@@ -60,8 +60,10 @@ The `{{gpui_kit_version}}` requirement selects a compatible Kit release. Kit's d
 
 Linux builds include Wayland and X11 by default. To build for Wayland only while keeping the styled components and icons, use this dependency. The resulting app can start without `libxkbcommon-x11`. If you already disable default features and need X11, add `"x11"` to your feature list. Cargo combines features across dependencies, so another crate can enable X11 for the same build.
 
+With default features off, name GPUI's Linux renderer too: `wgpu`, the default, or `vulkan`, which draws with Vulkan 1.3 on Wayland only and builds no wgpu crate. Exactly one must be on, and `vulkan` cannot be combined with `x11`; any other combination fails to compile.
+
 ```toml
-gpui-kit = { version = "{{gpui_kit_version}}", default-features = false, features = ["component", "assets"] }
+gpui-kit = { version = "{{gpui_kit_version}}", default-features = false, features = ["component", "assets", "wgpu"] }
 ```
 
 ### Optional GPUI Fast backend
