@@ -202,3 +202,30 @@ consts = "consts"
 
 [workspace.metadata.cargo-machete]
 ignored = ["log", "anyhow", "serde"]
+
+# gpui 0.3.0 with the custom-paint patch (Window::paint_custom and its wgpu,
+# Direct3D 11 and Metal painters), from the custom-paint branch of
+# jlowry-contrib/gpui. The patch changes gpui, gpui_platform_apple and the two
+# renderers; every crate of that workspace is taken from the branch so that
+# Cargo finds one copy of each. [patch] only applies in the root workspace: an
+# application that uses gpui-kit with it carries the same section.
+[patch.crates-io]
+gpui = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
+gpui-macros = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
+gpui_bench_metrics = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
+gpui_derive_refineable = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
+gpui_http_client = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
+gpui_platform = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
+gpui_platform_apple = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
+gpui_platform_ios = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
+gpui_platform_linux = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
+gpui_platform_macos = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
+gpui_platform_web = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
+gpui_platform_windows = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
+gpui_refineable = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
+gpui_renderer_d3d11 = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
+gpui_renderer_wgpu = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
+gpui_scheduler = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
+gpui_shared_string = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
+gpui_sum_tree = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
+gpui_util = { git = "ssh://git@github.com/jlowry-contrib/gpui.git", branch = "custom-paint" }
