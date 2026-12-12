@@ -60,10 +60,18 @@ gpui-kit = "{{gpui_kit_version}}"
 
 Linux 构建默认支持 Wayland 和 X11。要仅使用 Wayland 并保留带样式的组件和图标，请使用以下依赖配置。这样构建的应用可以在没有 `libxkbcommon-x11` 的系统上启动。如果已禁用默认特性且需要 X11，请在特性列表中加入 `"x11"`。Cargo 会合并依赖启用的特性，因此其他 crate 仍可能为同一次构建启用 X11。
 
-禁用默认特性时，还需要指定 GPUI 在 Linux 上的渲染器：默认的 `wgpu`，或 `vulkan`。`vulkan` 使用 Vulkan 1.3 渲染，只支持 Wayland，不会编译任何 wgpu crate。两者必须恰好启用一个，且 `vulkan` 不能与 `x11` 同时启用；其他组合都会编译失败。
+禁用默认特性时，还需要指定 GPUI 在 Linux 上的渲染器：默认的 `wgpu`，或 `vulkan`。`vulkan` 使用 Vulkan 1.3 渲染，只支持 Wayland，不会编译任何 wgpu crate。两者必须恰好启用一个，且 `vulkan` 不能与 `x11` 同时启用；其他组合都会编译失败。同一依赖要在 Windows 上打开窗口，还需指定 Windows 渲染器（下例中的 `d3d11`，见下一节）。
 
 ```toml
-gpui-kit = { version = "{{gpui_kit_version}}", default-features = false, features = ["gpui-pre", "component", "assets", "wgpu"] }
+gpui-kit = { version = "{{gpui_kit_version}}", default-features = false, features = ["gpui-pre", "component", "assets", "wgpu", "d3d11"] }
+```
+
+### Windows 上的 Direct3D 12
+
+Windows 构建默认使用 Direct3D 11 渲染（Kit 的 `d3d11` 特性）。要改用 Direct3D 12，请禁用默认特性，并用 `d3d12` 替代 `d3d11`。两者最多只能启用一个：同时启用会编译失败；Cargo 会合并依赖启用的特性，因此同一次构建中其他 crate 启用 `d3d11` 也会导致失败。两者都不启用时，应用可以编译，但在 Windows 上无法打开窗口。Linux 仍需保留 `wgpu`（或 `vulkan`）；每个渲染器特性只影响其所在的平台。
+
+```toml
+gpui-kit = { version = "{{gpui_kit_version}}", default-features = false, features = ["gpui-pre", "component", "assets", "x11", "wgpu", "d3d12", "web-threads"] }
 ```
 
 ### 可选的 GPUI Fast 后端

@@ -29,6 +29,7 @@ doctest = false
 
 [dependencies]
 anyhow.workspace = true
+# No Windows renderer named here (this crate has no binaries of its own): apps choose one through gpui-kit's `d3d11` or `d3d12`.
 gpui-kit = { path = "../kit", version = "0.13.0", default-features = false, features = ["x11", "wgpu"] }
 log = "0.4"
 wry = "0.57.3"

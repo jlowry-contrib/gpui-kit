@@ -60,10 +60,18 @@ The `{{gpui_kit_version}}` requirement selects a compatible Kit release. Kit's d
 
 Linux builds include Wayland and X11 by default. To build for Wayland only while keeping the styled components and icons, use this dependency. The resulting app can start without `libxkbcommon-x11`. If you already disable default features and need X11, add `"x11"` to your feature list. Cargo combines features across dependencies, so another crate can enable X11 for the same build.
 
-With default features off, name GPUI's Linux renderer too: `wgpu`, the default, or `vulkan`, which draws with Vulkan 1.3 on Wayland only and builds no wgpu crate. Exactly one must be on, and `vulkan` cannot be combined with `x11`; any other combination fails to compile.
+With default features off, name GPUI's Linux renderer too: `wgpu`, the default, or `vulkan`, which draws with Vulkan 1.3 on Wayland only and builds no wgpu crate. Exactly one must be on, and `vulkan` cannot be combined with `x11`; any other combination fails to compile. The same dependency opens windows on Windows only if it names a Windows renderer as well (`d3d11` below; see the next section).
 
 ```toml
-gpui-kit = { version = "{{gpui_kit_version}}", default-features = false, features = ["gpui-pre", "component", "assets", "wgpu"] }
+gpui-kit = { version = "{{gpui_kit_version}}", default-features = false, features = ["gpui-pre", "component", "assets", "wgpu", "d3d11"] }
+```
+
+### Direct3D 12 on Windows
+
+Windows builds draw with Direct3D 11 by default (the Kit's `d3d11` feature). To draw with Direct3D 12 instead, turn default features off and name `d3d12` in place of `d3d11`. At most one of the two may be on: both fail to compile, and Cargo combines features across dependencies, so another crate that enables `d3d11` for the same build makes it fail. With neither, the app compiles but cannot open a window on Windows. Keep `wgpu` (or `vulkan`) for Linux; each renderer feature only affects its own platform.
+
+```toml
+gpui-kit = { version = "{{gpui_kit_version}}", default-features = false, features = ["gpui-pre", "component", "assets", "x11", "wgpu", "d3d12", "web-threads"] }
 ```
 
 ### Optional GPUI Fast backend
