@@ -6,6 +6,7 @@ members = [
     "crates/base/examples/wasm",
     "crates/base/examples/native",
     "crates/component-macros",
+    "crates/gpui-pre-macros",
     "crates/story",
     "crates/story-web",
     "crates/native-http",
@@ -86,7 +87,9 @@ gpui-fast-web = { package = "gpui-fast-web", version = "0.1.22", default-feature
 # Otherwise the expansion matches `gpui-macros` 0.3.0, except that paths stay
 # relative (`gpui::`) in crates without gpui-kit and `#[bench]` names the
 # caller's own `criterion` crate.
-gpui_macros = { package = "gpui-pre-macros", version = "=0.3.16" }
+# This fork takes it from `crates/gpui-pre-macros`: the published 0.3.16 with the
+# test macro fixed to free each test's `App` (see its README.md).
+gpui_macros = { package = "gpui-pre-macros", path = "crates/gpui-pre-macros", version = "=0.3.16" }
 sum-tree = { package = "gpui_sum_tree", version = "=0.3.0" }
 reqwest = { version = "0.12.15", default-features = false, features = [
     "charset",
